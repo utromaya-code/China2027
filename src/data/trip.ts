@@ -39,7 +39,7 @@ export const trip = {
       { amount: 2200, label: 'для следующих пяти участников' },
       { amount: 2500, label: 'для остальных участников' },
     ] as Pending<readonly PriceTier[]>,
-    currency: 'USD',
+    currency: 'EUR',
     deposit: 1000 as Pending<number>,
     /** Одноместный номер — по запросу. */
     singleSupplement: 600 as Pending<number>,
