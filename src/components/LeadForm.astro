@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="lead-intro__gloss reveal"><span class="hanzi">缘</span> — юань: связь, которая сводит людей в нужное время.</p>
     </div>
 
-    <form class="form reveal" id="lead-form" novalidate data-telegram={trip.contacts.telegram}>
+    <form method="post" class="form reveal" id="lead-form" novalidate data-telegram={trip.contacts.telegram}>
       <div class="form__row">
         <label class="field">
           <span class="field__label">Имя <abbr title="обязательное поле">*</abbr></span>
@@ -58,7 +58,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </label>
       <span class="field__error" data-error-for="consent"></span>
 
-      <button class="btn btn--wide" type="submit">Отправить заявку</button>
+      <button class="btn btn--wide" type="submit">Продолжить в Telegram</button>
+      <p data-handoff-note>Откроется чат с Андреем. Чтобы он получил заявку, нажмите «Отправить» в Telegram.</p>
       <p class="form__status" role="status" aria-live="polite" data-form-status></p>
 
       <div class="form__alt">
@@ -314,7 +315,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         email: email || undefined,
         comment: String(data.get('comment') ?? '').trim() || undefined,
         source: 'Китай 2027: путь в Шангри-Ла',
-        page: location.href,
+        page: location.origin + location.pathname,
         referrer: document.referrer,
         utm: collectUtm(),
       };
@@ -332,7 +333,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         // в Telegram готовым сообщением — данные не теряются.
         track('lead_form_telegram_handoff');
         status.dataset.tone = 'ok';
-        status.textContent = 'Открываем Telegram с готовой заявкой…';
+        status.textContent = 'Нажмите «Отправить» в Telegram. Если чат не открылся, напишите Андрею по ссылке ниже.';
+        button.disabled = false;
+        submitting = false;
         window.location.href = buildTelegramLeadUrl(lead, form.dataset.telegram);
         return;
       } else {
