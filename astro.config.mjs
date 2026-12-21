@@ -19,7 +19,7 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE_PATH,
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !page.includes('/privacy') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/privacy') && !/\/404(?:\.html)?\/?$/.test(new URL(page).pathname) })],
   build: {
     inlineStylesheets: 'auto',
   },
