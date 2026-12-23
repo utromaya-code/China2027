@@ -2,6 +2,7 @@
 import { trip } from '../data/trip';
 
 const practiceMessage = encodeURIComponent('Здравствуйте, Илья! Хочу обсудить поездку «Путь в Шангри-Ла» и договориться о коротком звонке.');
+const bookingMessage = encodeURIComponent('Здравствуйте, Андрей! Интересует поездка «Путь в Шангри-Ла» в Китай. Подскажите, пожалуйста, есть ли места?');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -16,7 +17,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="lead-intro__gloss reveal"><span class="hanzi">缘</span> — юань: связь, которая сводит людей в нужное время.</p>
     </div>
 
-    <form method="post" class="form reveal" id="lead-form" novalidate data-telegram={trip.contacts.telegram}>
+    <div class="fallback-telegram">
+      <a class="btn" href={`${trip.contacts.telegram}?text=${bookingMessage}`} rel="noopener" data-analytics="telegram_click">Написать Андрею в Telegram</a>
+      <p>Если ссылка не открылась, найдите в Telegram {trip.contacts.telegramHandle} и напишите «Хочу в Китай».</p>
+    </div>
+    <form method="post" class="form reveal" id="lead-form" hidden novalidate data-telegram={trip.contacts.telegram}>
       <div class="form__row">
         <label class="field">
           <span class="field__label">Имя <abbr title="обязательное поле">*</abbr></span>
@@ -104,6 +109,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-size: var(--step--1);
     color: var(--on-ink-mute);
   }
+
+  .fallback-telegram p {
+    margin-top: 1rem;
+    color: var(--mute);
+  }
+
+  .form[hidden] { display: none; }
 
   .form {
     display: grid;
@@ -364,5 +376,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       button.disabled = false;
       submitting = false;
     });
+    // На статическом хостинге POST без обработчика не работает.
+    // Пока модуль недоступен, посетитель видит прямую ссылку на организатора.
+    form.hidden = false;
+    const fallback = document.querySelector<HTMLElement>('.fallback-telegram');
+    if (fallback) fallback.hidden = true;
   }
 </script>

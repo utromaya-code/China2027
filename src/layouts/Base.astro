@@ -69,10 +69,10 @@ const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
         <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
       ))
     }
-  <script is:inline defer src="https://shunyata-club.ru/club-v1.js" data-trip="china"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">К основному содержанию</a>
     <slot />
+    <script is:inline async src="https://shunyata-club.ru/club-v1.js" data-trip="china"></script>
   </body>
 </html>

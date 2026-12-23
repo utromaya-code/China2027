@@ -59,4 +59,7 @@ export function initReveal(selector = '.reveal'): void {
   window.addEventListener('resize', onScroll);
   window.addEventListener('load', sweep);
   sweep();
+  // Скрывать ещё не прокрученные блоки можно только после успешной
+  // установки наблюдателя и проверки всех видимых на экране элементов.
+  document.documentElement.classList.add('reveal-ready');
 }

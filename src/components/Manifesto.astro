@@ -220,13 +220,13 @@ const placeFor = (d: (typeof days)[number]) => d.altitudeLabel ?? d.place;
   }
 
   /* Линия прорисовывается, когда график появляется на экране. */
-  .reveal .altitude__line:not(.altitude__line--optional) {
+  :global(.reveal-ready) .reveal .altitude__line:not(.altitude__line--optional) {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset 2.2s 0.2s var(--ease);
   }
 
-  .reveal.is-visible .altitude__line:not(.altitude__line--optional) {
+  :global(.reveal-ready) .reveal.is-visible .altitude__line:not(.altitude__line--optional) {
     stroke-dashoffset: 0;
   }
 
