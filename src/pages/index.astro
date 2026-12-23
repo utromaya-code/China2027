@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
-import Summary from '../components/Summary.astro';
 import Reasons from '../components/Reasons.astro';
 import RouteMap from '../components/RouteMap.astro';
 import Chapter from '../components/Chapter.astro';
@@ -18,22 +17,22 @@ import MobileCta from '../components/MobileCta.astro';
 import Lightbox from '../components/Lightbox.astro';
 import DayRail from '../components/DayRail.astro';
 
-import { trip } from '../data/trip';
+import { trip, hero } from '../data/trip';
+import { yangshuo } from '../data/reasons';
 import { days } from '../data/days';
-import { reasons } from '../data/reasons';
 import { shangrila } from '../data/shangrila';
 import { memoryPhotos } from '../data/memories';
 import { faq } from '../data/faq';
 import { isReady } from '../data/content';
 
-const title = 'Путешествие в Китай и Шангри-Ла с практиками, 23 марта – 2 апреля 2027 | Шуньята';
+const title = 'Китай с цигун • Яншо и Шангри-Ла, 23 марта – 2 апреля 2027 | Шуньята';
 const description =
-  'Одиннадцать дней по Китаю без визы: Гуанчжоу, винчун в Фошане, карст и бамбуковые плоты Яншо, тибетская Шангри-Ла, озеро Лугу и снежная гора Юйлун. С Ильёй Бариновым, Андреем Барановым и Еленой Бакиной.';
+  '11 дней в Китае с цигун и винчуном. Горы Яншо, сплав на бамбуковых плотах, монастырь Сонгцзанлин в Шангри-Ла и Лицзян. Программа, стоимость и запись.';
 
 /** Все снимки страницы — по ним подвал собирает авторов и лицензии. */
 const photoKeys = [
-  'hero-karst',
-  ...reasons.map((r) => r.image),
+  ...hero.views.map(v => v.photo),
+  ...yangshuo.map(v => v.photo),
   ...days.flatMap((d) => [d.image, ...(d.gallery ?? []).map((g) => g.image)]),
   'songzanlin-smoke',
   ...shangrila.places.map((p) => p.image),
@@ -86,13 +85,11 @@ const structuredData = [
 ];
 ---
 
-<Base title={title} description={description} ogImage="og-image.jpg" structuredData={structuredData}>
+<Base title={title} description={description} ogImage="china-spring.jpg" structuredData={structuredData}>
   <div id="top"></div>
   <Hero />
 
   <main id="main">
-    <Summary />
-    <Manifesto />
     <Reasons />
     <RouteMap />
     <Chapter id="south" anchor="programma" intro="Программа по дням" />
@@ -100,6 +97,7 @@ const structuredData = [
     <Chapter id="lijiang" />
     <Leaders />
     <Memories />
+    <Manifesto />
     <Practical />
     <Pricing />
     <Faq />

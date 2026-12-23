@@ -1,414 +1,230 @@
 ---
 import Photo from './Photo.astro';
 import SiteHeader from './SiteHeader.astro';
+import Summary from './Summary.astro';
 import { hero, trip } from '../data/trip';
-import mistA from '../assets/textures/mist-a.webp';
-import mistB from '../assets/textures/mist-b.webp';
 ---
 
+<SiteHeader />
 <header class="hero" data-hero>
-  <SiteHeader />
-
-  <div class="hero__media" aria-hidden="true">
-    <Photo
-      src="hero-karst"
-      alt=""
-      class="hero__photo"
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-      widths={[640, 960, 1400, 1920, 2400]}
-      quality={70}
-      focus="62% 40%"
-    />
-    <div class="hero__mist hero__mist--a" style={`--mist:url(${mistA.src})`}></div>
-    <div class="hero__mist hero__mist--b" style={`--mist:url(${mistB.src})`}></div>
-    <div class="hero__shade"></div>
-  </div>
-
-  <div class="hero__glyph brush" aria-hidden="true">道</div>
-
-  <p class="hero__vertical hanzi vertical" lang="zh-Hans" aria-hidden="true">{hero.verticalHanzi}</p>
-
-  <div class="hero__content wrap">
-    <p class="hero__kicker label">{hero.kicker}</p>
-    <span class="hero__glyph-inline brush" aria-hidden="true">道</span>
-    <h1 class="display hero__title">
-      <span class="hero__line">Путь</span>
-      <span class="hero__line hero__line--nowrap">в Шангри-Ла</span>
-    </h1>
-    <p class="hero__lead">{hero.lead}<span class="hero__lead-more">{hero.leadMore}</span><span class="hero__lead-end">.</span></p>
-
-    <dl class="hero__facts">
-      <div>
-        <dt class="visually-hidden">Даты</dt>
-        <dd>{trip.dates.human}</dd>
-      </div>
-      <div>
-        <dt class="visually-hidden">Длительность</dt>
-        <dd>{trip.dates.totalDays} дней</dd>
-      </div>
-      <div>
-        <dt class="visually-hidden">Маршрут</dt>
-        <dd>{hero.route}</dd>
-      </div>
-    </dl>
-
-    <div class="hero__actions">
-      <a class="btn" href="#zayavka" data-analytics="hero_cta_click">{hero.cta}</a>
-      <a class="btn btn--ghost" href="#programma" data-analytics="route_cta_click">{hero.secondary}</a>
+  <div class="landscape" role="group" aria-label="Фотографии маршрута" data-gallery>
+    {hero.views.map((view, i) => (
+      <figure data-view aria-hidden={i !== 0} class:list={['scene', i === 0 && 'active']}>
+        <Photo src={view.photo} alt={view.alt} class="scene__photo"
+          sizes="(min-width: 54rem) 72vw, 100vw" widths={[480,720,960,1200,1440,1600,1920]}
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'}
+          quality={80} focus={view.focus}/>
+        <figcaption class="visually-hidden">{view.place}</figcaption>
+      </figure>
+    ))}
+    <div class="gallery-bar">
+      <span class="location" aria-live="polite" aria-atomic="true">{hero.views[0].place}</span>
+      <button type="button" aria-label="Предыдущее фото" data-delta="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      </button>
+      <button type="button" aria-label="Следующее фото" data-delta="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+      </button>
     </div>
   </div>
-
-  <p class="hero__moon">
-    <span class="hero__moon-disc" aria-hidden="true"></span>
-    <span><b>{hero.moon.date}</b> — {hero.moon.text}</span>
-  </p>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__kicker">{hero.kicker}</p>
+      <h1>
+        <span class="hero__country">{trip.country}<span class="seal vertical hanzi" lang="zh-Hans" aria-hidden="true">中国</span></span>
+        <span class="hero__title">{trip.title}</span>
+      </h1>
+      <p class="hero__lead">{hero.lead}</p>
+      <Summary />
+      <div class="hero__actions">
+        <a class="btn" href="#zayavka" data-analytics="hero_cta_click">{hero.cta}<span aria-hidden="true">↗</span></a>
+        <a class="program" href="#programma" data-analytics="route_cta_click">{hero.secondary}<span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
 </header>
 
 <style>
   .hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: end;
-    min-height: 100svh;
-    min-height: max(100svh, 40rem);
-    padding-top: 6rem;
-    padding-bottom: clamp(5.5rem, 4rem + 4vw, 7.5rem);
-    overflow: hidden;
-    background: var(--ink);
-    color: var(--on-ink);
+    position:relative;
+    isolation:isolate;
+    margin-top:var(--bar);
+    display:grid;
+    align-items:center;
+    min-height:clamp(39rem,calc(95svh - var(--bar)),55rem);
+    background:var(--paper);
+    color:var(--on-paper);
   }
-
-  .hero__media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-
-  .hero__media :global(.hero__photo) {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    animation: hero-drift 26s var(--ease) both;
-  }
-
-  @keyframes hero-drift {
-    from {
-      transform: scale(1.1);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
-
-  /* Туман: две текстуры с разной скоростью; по горизонтали повторяются без стыков. */
-  .hero__mist {
-    position: absolute;
-    left: 0;
-    width: 200%;
-    background-image: var(--mist);
-    background-repeat: repeat-x;
-    background-size: 50% 100%;
-    pointer-events: none;
-    mix-blend-mode: screen;
-  }
-
-  .hero__mist--a {
-    top: 18%;
-    height: 55%;
-    opacity: 0.32;
-    animation: mist 90s linear infinite;
-  }
-
-  .hero__mist--b {
-    top: 48%;
-    height: 42%;
-    opacity: 0.22;
-    animation: mist 140s linear infinite reverse;
-  }
-
-  @keyframes mist {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /*
-   * Затемнение только там, где текст. Туман на снимке почти белый, поэтому
-   * под колонкой текста фон приглушён до контраста 4,5:1 (замер по пикселям —
-   * scripts/contrast.mjs), а гора и туман справа остаются светлыми.
-   * На телефоне текст идёт во всю ширину — там приглушён весь кадр.
-   */
-  /* deslop-ignore-next-line 06 — затемнение под текстом, контраст проверен замером */
-  .hero__shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(17 16 16 / 0.84) 0%,
-      rgb(17 16 16 / 0.62) 32%,
-      rgb(17 16 16 / 0.7) 62%,
-      rgb(17 16 16 / 0.95) 100%
-    );
-  }
-
-  @media (min-width: 64rem) {
-    .hero__shade {
-      background:
-        linear-gradient(to bottom, rgb(17 16 16 / 0.8) 0, rgb(17 16 16 / 0) 8rem),
-        linear-gradient(to top, rgb(17 16 16 / 0.9) 0%, rgb(17 16 16 / 0) 55%),
-        linear-gradient(
-          to right,
-          rgb(17 16 16 / 0.86) 0%,
-          rgb(17 16 16 / 0.8) 50%,
-          rgb(17 16 16 / 0.45) 66%,
-          rgb(17 16 16 / 0) 80%
-        );
-    }
-  }
-
-  /* На телефоне знак стоит в потоке над заголовком — иначе он ложится на текст. */
-  .hero__glyph-inline {
-    display: block;
-    font-size: clamp(4.6rem, 3rem + 8vw, 6rem);
-    color: var(--cinnabar);
-    margin-bottom: 0.6rem;
-    animation: rise 1.4s var(--ease) both;
-  }
-
-  .hero__lead-more {
-    display: none;
-  }
-
-  .hero__glyph {
-    display: none;
-    position: absolute;
-    right: clamp(-5rem, -1rem - 3vw, 0rem);
-    top: clamp(4.5rem, 2rem + 8vh, 9rem);
-    z-index: 0;
-    font-size: clamp(14rem, 8rem + 26vw, 36rem);
-    color: var(--cinnabar);
-    opacity: 0.88;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    user-select: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0 40%, transparent 60%);
-    mask-image: linear-gradient(to bottom, #000 0 40%, transparent 60%);
-    -webkit-mask-size: 100% 250%;
-    mask-size: 100% 250%;
-    -webkit-mask-position: 0 100%;
-    mask-position: 0 100%;
-    animation: ink-in 2.4s 0.3s var(--ease) forwards;
-  }
-
-  /* Знак «проступает» сверху вниз, как тушь, впитывающаяся в бумагу. */
-  @keyframes ink-in {
-    to {
-      -webkit-mask-position: 0 0;
-      mask-position: 0 0;
-    }
-  }
-
-  .hero__vertical {
-    position: absolute;
-    right: var(--gutter);
-    bottom: clamp(6rem, 4rem + 6vw, 9rem);
-    z-index: 1;
-    font-size: var(--step--1);
-    letter-spacing: 0.5em;
-    color: var(--on-ink-mute);
-    display: none;
-  }
-
-  .hero__content {
-    position: relative;
-    z-index: 1;
-  }
-
+  .hero__inner { width:min(90%, 83rem); margin:auto; padding:3.45rem 0 4rem; }
+  .hero__copy { width: min(43%, 34rem); }
   .hero__kicker {
-    color: var(--on-ink);
+    display:flex;
+    align-items:center;
+    gap:.85rem;
+    font-size:clamp(.68rem,.88vw,.82rem);
+    font-weight:550;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+    color:var(--cinnabar-deep);
   }
-
-  .hero__title {
-    margin-top: 1.1rem;
-    font-size: clamp(2.7rem, 1.1rem + 9.2vw, 8.2rem);
+  .hero__kicker:before { content:''; width:2.6rem; height:1px; background:currentColor; }
+  h1 { font-family:var(--font-display); font-weight:400; letter-spacing:-.045em; line-height:1; }
+  .hero__country {
+    display:flex;
+    gap:.16em;
+    align-items:center;
+    margin: .075em 0 .1em -.045em;
+    font-size:clamp(6rem,10.65vw,10.8rem);
+    letter-spacing:-.045em;
   }
-
-  .hero__line--nowrap {
-    white-space: nowrap;
+  .seal {
+    font-size:.164em;
+    line-height:1;
+    letter-spacing:.08em;
+    transform:rotate(4deg);
+    background:var(--cinnabar);
+    color:white;
+    border:1px solid;
+    border-radius:3px;
+    box-shadow:0 0 0 2px var(--cinnabar);
+    padding:.27em .16em .19em;
+    margin-top:.82em;
   }
-
-  .hero__line {
-    display: block;
-    animation: rise 1.2s var(--ease) both;
-  }
-
-  .hero__line + .hero__line {
-    animation-delay: 0.12s;
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.25em);
-      filter: blur(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-  }
-
+  .hero__title { display:block; font-size:clamp(2rem,3.2vw,3.15rem); letter-spacing:-.04em; line-height:1.14; }
   .hero__lead {
-    margin-top: 1.6rem;
-    max-width: 44ch;
-    font-size: var(--step-1);
-    line-height: 1.5;
-    color: #e9e3d8;
-    text-wrap: pretty;
-    animation: rise 1.2s 0.25s var(--ease) both;
+    font-size:clamp(1rem,1.36vw,1.32rem);
+    line-height:1.5;
+    max-width: 36ch;
+    margin:1.22em 0 1.38em;
+    color:#324f47;
+    text-wrap:pretty;
   }
-
-  .hero__facts {
-    display: grid;
-    gap: 0.2rem;
-    margin: 1.6rem 0 0;
-    font-size: var(--step--1);
-    letter-spacing: 0.04em;
-    color: var(--on-ink);
-    animation: rise 1.2s 0.35s var(--ease) both;
+  .hero__actions { display:flex; gap:clamp(1rem,2vw,2.1rem); flex-wrap:wrap; align-items:center; margin-top:2rem; }
+  .hero__actions a { display:inline-flex; align-items:center; line-height:1.35; min-height:3.45rem; }
+  .hero__actions .btn { gap:1.4rem; }
+  .hero__actions span { font-size:1.18em; }
+  .program { gap:.5rem; font-size:clamp(.9rem,1.18vw,1.06rem); font-weight:500; text-decoration:none; }
+  .program:hover { color:var(--cinnabar-deep); }
+  .landscape {
+    position:absolute;
+    z-index:-1;
+    inset:0 0 0 28%;
+    overflow:hidden;
+    background: var(--paper);
+    mask-image:linear-gradient(90deg, transparent, #0001 13%, #0004 23%, #000d 41%, #000 55%);
+    touch-action:pan-y pinch-zoom;
   }
-
-  .hero__facts div {
-    display: flex;
-    align-items: baseline;
+  .scene, .landscape :global(.scene__photo) { position:absolute; inset:0; }
+  .scene { opacity:0; transition:opacity .65s ease; }
+  .scene.active { opacity:1; }
+  .scene:not(.active):not(.seen) { display:none; }
+  .scene.active :global(img) { animation: settle 1.5s var(--ease) both; }
+  @keyframes settle { from { transform:scale(1.035); } to { transform:scale(1); } }
+  @media(min-width:54rem) {
+    .hero__inner { pointer-events:none; }
+    .hero__copy { pointer-events:auto; }
+    .scene:nth-child(3) :global(.scene__photo) { left:14%; mask-image:linear-gradient(90deg, transparent, black 17%); }
+    .scene:nth-child(3) :global(img) { object-position:left center !important; }
   }
-
-  .hero__facts dd {
-    margin: 0;
+  .gallery-bar {
+    position:absolute;
+    bottom:1.85rem;
+    right:max(var(--gutter),calc((100vw - 88rem) / 2));
+    display:flex; align-items:center; gap:.5rem;
+    color:#fff;
   }
-
-  @media (min-width: 48rem) {
-    .hero__facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1.4rem;
-    }
-
-    .hero__facts div + div::before {
-      content: '·';
-      margin-right: 1.4rem;
-      color: var(--cinnabar-light);
-    }
+  .gallery-bar:before {
+    content:'';
+    position:absolute;
+    inset:-5rem -20vw -3rem -6rem;
+    background:linear-gradient(0deg, #06221cc7, transparent);
+    mask-image:linear-gradient(90deg,transparent,black 18%);
+    pointer-events:none;
   }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 2rem;
-    animation: rise 1.2s 0.45s var(--ease) both;
+  .location { position:relative; margin-right:.8rem; font-size:.95rem; font-weight:500; text-shadow:0 1px 5px #102121; }
+  button {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:2.9rem; height:2.9rem;
+    border:1px solid #fff9;
+    background:#0a2f2966;
+    color:white;
+    border-radius:50%;
+    cursor:pointer;
   }
-
-  /* Телефон: первый экран целиком помещается в 812 px — даты и «11 дней» в одну
-     строку, кнопки одной ширины, отметка о луне видна без прокрутки. */
-  @media (max-width: 47.99rem) {
-    .hero {
-      padding-top: 5.25rem;
-    }
-
-    .hero__lead {
-      margin-top: 1.3rem;
-    }
-
-    .hero__facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.2rem 0.9rem;
-      margin-top: 1.3rem;
-    }
-
-    .hero__facts div:nth-child(2)::before {
-      content: '·';
-      margin-right: 0.9rem;
-      color: var(--cinnabar-light);
-    }
-
-    .hero__facts div:nth-child(3) {
-      flex-basis: 100%;
-    }
-
-    .hero__actions {
-      display: grid;
-      gap: 0.6rem;
-      margin-top: 1.6rem;
-    }
+  button:hover { background:var(--paper); color:var(--on-paper); }
+  button svg { width:1.35rem; fill:none;stroke:currentColor;stroke-width:1.5; }
+  :global(.no-js) button { display:none; }
+  @media(min-width:54rem) and (max-width:68rem) {
+    .hero__copy { width:47%; }
+    .hero__actions .btn { padding:.85rem 1rem; gap:.5rem; }
+    .hero__lead { max-width:33ch; }
   }
-
-  .hero__moon {
-    position: absolute;
-    left: var(--gutter);
-    bottom: 1.4rem;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    max-width: calc(100% - 2 * var(--gutter));
-    font-size: var(--step--1);
-    color: var(--on-ink-mute);
+  @media(max-width:53.99rem) {
+    .hero { display:block; min-height:unset; }
+    .landscape {
+      position:relative;
+      inset:auto;
+      height:clamp(15rem, min(75vw,40svh),24rem);
+      mask-image:linear-gradient(black 66%, transparent 100%);
+    }
+    .gallery-bar { bottom:auto; top:.9rem; right:var(--gutter); gap:.4rem; }
+    .gallery-bar:before { inset:-1.5rem -3rem -1.2rem -4rem; background:linear-gradient(#0829209c,transparent); }
+    .location { font-size:.8rem; margin-right:.2rem; }
+    button { width:2.65rem; height:2.65rem; }
+    .hero__inner { position:relative; margin-top:-3rem; padding:0 0 2rem; width:min(100% - 2 * var(--gutter),35rem); }
+    .hero__copy { width:100%; }
+    .hero__country { font-size:clamp(4.4rem,20vw,6.5rem); margin:0 0 .12em -.035em; }
+    .hero__title { font-size:clamp(1.8rem,7.6vw,2.55rem); }
+    .hero__kicker { display:none; }
+    .hero__lead { margin:1rem 0 1.1rem; max-width:42ch; }
+    .hero__actions { margin-top:1.4rem; gap:clamp(.75rem,4.4vw,1.6rem); }
+    .hero__actions a { min-height:3.1rem; font-size:clamp(.84rem,3.8vw,1.04rem); }
+    .hero__actions .btn { gap:.7rem; padding:.8rem 1.05rem; }
   }
-
-  .hero__moon b {
-    font-weight: 500;
-    color: var(--on-ink);
-  }
-
-  /* Полная луна — плоский диск, без свечения. */
-  .hero__moon-disc {
-    flex: none;
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-    background: #efe6cf;
-  }
-
-  @media (min-width: 48rem) {
-    .hero__moon {
-      left: auto;
-      right: var(--gutter);
-    }
-
-    .hero__glyph {
-      display: block;
-      opacity: 0.92;
-    }
-
-    .hero__glyph-inline {
-      display: none;
-    }
-
-    .hero__lead-more {
-      display: inline;
-    }
-
-    .hero__lead-end {
-      display: none;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .hero__vertical {
-      display: block;
-    }
-
-    .hero__moon {
-      right: calc(var(--gutter) + 2.5rem);
-    }
+  @media(max-width:23rem) {
+    .hero__actions .btn { padding:.74rem .8rem; gap:.4rem; }
+    .hero__actions a span { display:none; }
   }
 </style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  if (gallery) {
+    const views = Array.from(gallery.querySelectorAll<HTMLElement>('[data-view]'));
+    const label = gallery.querySelector<HTMLElement>('.location')!;
+    views[0].classList.add('seen');
+    let index = 0;
+    // Пока новый кадр загружается, предыдущий остаётся на экране.
+    const move = async (delta:number) => {
+      const target = (index + delta + views.length) % views.length;
+      index = target;
+      const next = views[target];
+      next.classList.add('seen');
+      const img = next.querySelector('img');
+      if (img) {
+        img.loading = 'eager';
+        try { await img.decode(); }
+        catch { if (!img.naturalWidth) return; }
+      }
+      if (index !== target) return;
+      views.forEach((view,i) => {
+        view.classList.toggle('active', i === index);
+        view.setAttribute('aria-hidden',String(i !== index));
+      });
+      label.textContent = views[index].querySelector('figcaption')!.textContent;
+    };
+    gallery.querySelectorAll<HTMLButtonElement>('[data-delta]').forEach(btn =>
+      btn.addEventListener('click', () => move(Number(btn.dataset.delta))));
+    let start: Touch | undefined;
+    gallery.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; }, { passive:true });
+    gallery.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx > 0 ? -1 : 1);
+      start = undefined;
+    }, { passive:true });
+  }
+</script>

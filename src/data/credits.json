@@ -382,5 +382,45 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "Wikimedia Commons",
     "originalUrl": "https://commons.wikimedia.org/wiki/File:Yulong_river_nr_Yangshou_(49053737132).jpg"
+  },
+  "xingping-spring": {
+    "title": "Река Ли у Синпина",
+    "author": "Willian Justen de Vasconcellos",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/karst-mountains-rise-above-a-tranquil-river-with-bamboo-trees-uiLIZKss15Y"
+  },
+  "yangshuo-valley": {
+    "title": "Излучина реки среди полей Яншо",
+    "author": "Aynur Bulatov",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/misty-mountains-and-a-winding-river-through-farmland-vvd2l7MHqmg"
+  },
+  "yangshuo-sunset": {
+    "title": "Вечерний свет на горах Яншо",
+    "author": "Willian Justen de Vasconcellos",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/lush-green-conical-mountains-under-a-hazy-sky-hBEIZOrIpRs"
+  },
+  "yulong-evening": {
+    "title": "Закат на реке Юйлун",
+    "author": "Joshua Earle",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/bamboo-raft-EqztQX9btrE"
+  },
+  "yangshuo-morning": {
+    "title": "Утро в долине Яншо",
+    "author": "Willian Justen de Vasconcellos",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/karst-mountains-and-river-near-a-village-at-sunrise-vG6-pbX7024"
   }
 }

@@ -35,7 +35,7 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
 
 ---
 
-<section class="route section section--ink" id="marshrut" aria-labelledby="route-title">
+<section class="route section section--ink section--jade" id="marshrut" aria-labelledby="route-title">
   <div class="wrap">
     <header class="route__head">
       <h2 class="h2 reveal" id="route-title">{routeSection.title}</h2>
@@ -200,7 +200,7 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
   }
 
   .route__lead {
-    color: #ddd6ca;
+    color: var(--on-paper);
   }
 
   .route__main {
@@ -214,26 +214,26 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
   }
 
   .map__neighbours path {
-    fill: #191716;
-    stroke: #2c2826;
+    fill: #f5f7ee;
+    stroke: #cdd9ca;
     stroke-width: 0.8;
   }
 
   .map__provinces path {
-    fill: #221f1d;
-    stroke: #3a3531;
+    fill: #e5ecdf;
+    stroke: #c4d2c0;
     stroke-width: 0.8;
     stroke-linejoin: round;
   }
 
   .map__provinces path.is-route {
-    fill: #2c2825;
-    stroke: #4b4540;
+    fill: #cee2cc;
+    stroke: #9bb69e;
   }
 
   .map__rivers path {
     fill: none;
-    stroke: #56616a;
+    stroke: #6ba2ab;
     stroke-width: 1.1;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -244,7 +244,7 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
   }
 
   .map__province-labels text {
-    fill: #6f675f;
+    fill: #547260;
     font-size: 15px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
@@ -257,7 +257,7 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
   }
 
   .map__river-labels text {
-    fill: #7d8993;
+    fill: #42696e;
     font-size: 14px;
     font-style: normal;
     letter-spacing: 0.08em;
@@ -364,7 +364,7 @@ function place(map: MapShapes, p: { lon: number; lat: number }) {
   .route__inset-lead {
     margin-top: var(--space-s);
     max-width: 44ch;
-    color: #ddd6ca;
+    color: var(--on-paper);
   }
 
   .route__inset {

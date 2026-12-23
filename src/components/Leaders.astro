@@ -3,7 +3,7 @@ import Photo from './Photo.astro';
 import { leaders, leadersSection } from '../data/leaders';
 ---
 
-<section class="leaders section section--ink" id="komanda" aria-labelledby="leaders-title">
+<section class="leaders section section--ink section--jade" id="komanda" aria-labelledby="leaders-title">
   <div class="wrap">
     <header class="leaders__head">
       <h2 class="h2 reveal" id="leaders-title">{leadersSection.title}</h2>
@@ -33,7 +33,7 @@ import { leaders, leadersSection } from '../data/leaders';
   }
 
   .leaders__lead {
-    color: #ddd6ca;
+    color: var(--on-paper);
   }
 
   .leaders__list {

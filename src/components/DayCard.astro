@@ -26,7 +26,7 @@ const thumbWidths = n === 1 ? [480, 800, 1200] : n === 2 ? [320, 560, 800] : [24
 <article class:list={['day', flip && 'day--flip', `day--${tone}`]} id={day.id} data-day={day.n} aria-labelledby={`${day.id}-title`}>
   <div class="day__media reveal">
     <button class="day__zoom" type="button" data-lightbox={day.image} data-lightbox-alt={day.imageAlt} aria-label={`Открыть фото крупно: ${day.imageAlt}`}>
-      <Photo src={day.image} alt={day.imageAlt} class="day__photo" sizes="(min-width: 64rem) 66vw, 100vw" widths={[480, 800, 1200, 1600, 2400]} />
+      <Photo src={day.image} alt={day.imageAlt} class="day__photo" focus={day.image === 'yulong-evening' ? '25% 50%' : undefined} sizes="(min-width: 64rem) 66vw, 100vw" widths={[480, 800, 1200, 1600, 2400]} />
     </button>
     {
       n > 0 && (

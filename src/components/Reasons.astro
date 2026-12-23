@@ -1,252 +1,87 @@
 ---
 import Photo from './Photo.astro';
-import { reasons, reasonsSection } from '../data/reasons';
+import { yangshuo } from '../data/reasons';
+import { trip } from '../data/trip';
+import { isReady } from '../data/content';
 ---
+<section class="section--paper" id="prichiny" aria-labelledby="reasons-title">
+  <div class="included">
+    <div class="wrap">
+      <p>{isReady(trip.groupSize) && <strong>Группа до {trip.groupSize} человек. </strong>}Включены отели, завтраки, переезды, внутренний перелёт и практики.</p>
+      <a class="link-arrow" href="#stoimost">Все условия <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="wrap section">
+    <h2 class="h2 reveal" id="reasons-title">Три дня в Яншо <span lang="zh-Hans" class="hanzi" aria-hidden="true">阳朔</span></h2>
+    <div class="days">
+      {yangshuo.map(({day, title, text, focus, photo, alt}) => (
+        <a class="visit reveal" href={'#'+day.id}>
+          <Photo src={photo} alt={alt} ratio="5 / 4" focus={focus} sizes="(min-width: 48rem) 33vw, 94vw" widths={[400,640,840,1200]}/>
+          <p class="when">{day.dateHuman}<span aria-hidden="true">↘</span></p>
+          <h3 class="h4">{title}</h3>
+          <p>{text}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
 
-<section class="reasons section section--paper" id="prichiny" aria-labelledby="reasons-title">
-  <div class="wrap">
-    <header class="reasons__head">
-      <h2 class="h2 reveal" id="reasons-title">{reasonsSection.title}</h2>
-      <p class="lead reasons__lead reveal">{reasonsSection.lead}</p>
-    </header>
-
-    <div class="reasons__layout">
-      {/* На широком экране слева «окно», в котором меняется кадр текущей причины. */}
-      <div class="reasons__stage" aria-hidden="true">
-        <div class="reasons__frame">
-          {
-            reasons.map((r, i) =>
-              r.seal ? (
-                <div class:list={['reasons__slide', 'reasons__slide--seal', i === 0 && 'is-active']} data-slide={i}>
-                  <div class="seal-big">
-                    <span class="seal-big__glyphs hanzi">{r.seal.hanzi}</span>
-                  </div>
-                  <p class="reasons__seal-caption">{r.seal.caption}</p>
-                </div>
-              ) : (
-                <div class:list={['reasons__slide', i === 0 && 'is-active']} data-slide={i}>
-                  <Photo src={r.image!} alt="" sizes="(min-width: 64rem) 75vw, 1px" widths={[800, 1200, 1600, 2400]} />
-                </div>
-              ),
-            )
-          }
-        </div>
-      </div>
-
-      <ol class="reasons__list">
-        {
-          reasons.map((r, i) => (
-            <li class="reason reveal" data-reason={i}>
-              <span class="reason__numeral hanzi" aria-hidden="true">{r.numeral}</span>
-              <div class="reason__body">
-                <h3 class="h4 reason__title">
-                  <span class="visually-hidden">{i + 1}. </span>
-                  {r.title}
-                </h3>
-                <p class="reason__text">{r.text}</p>
-                <div class="reason__media">
-                  {r.seal ? (
-                    <div class="seal-big seal-big--small" aria-hidden="true">
-                      <span class="seal-big__glyphs hanzi">{r.seal.hanzi}</span>
-                    </div>
-                  ) : (
-                    <Photo src={r.image!} alt={r.imageAlt ?? ''} ratio="16 / 10" sizes="(min-width: 64rem) 1px, 92vw" widths={[480, 800, 1200]} />
-                  )}
-                </div>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+<section id="praktiki" class="section section--paper" aria-labelledby="practice-title">
+  <div class="wrap practice">
+    <figure class="reveal">
+      <Photo src="past-zixiao-taiji" alt="Тайцзи во дворе храма Пурпурного облака в горах Уданшань" ratio="4 / 5" focus="50% 45%" sizes="(min-width: 48rem) 40vw, 88vw" widths={[400,640,900,1080]}/>
+      <figcaption>Тайцзи в Уданшане. Из архива нашей поездки в Китай, 2026 год</figcaption>
+    </figure>
+    <div class="practice__text reveal">
+      <p class="label">Практики в путешествии</p>
+      <h2 class="h2" id="practice-title">Цигун и винчун</h2>
+      <p class="lead">Попробуйте медленно перенести вес с одной ноги на другую. Как меняется давление под стопами? А что в этот момент происходит с дыханием?</p>
+      <p>В цигун мы учимся замечать такие детали. С нами едут Елена Бакина, преподаватель цигун и ян-шэн, и Илья Баринов, трёхкратный чемпион Европы по тайцзи-цюань.</p>
+      <p>В <a href="#den-2">Фошане</a> попробуем винчун в парах. Через лёгкое касание рук будем учиться чувствовать движение партнёра.</p>
+      <p>В <a href="#den-7">Шангри-Ла</a> утром побываем на пудже в монастыре Сонгцзанлин. К закату поднимемся к храму Байцзи и попрактикуем у молитвенных флагов.</p>
+      <p class="note">Все практики по желанию.</p>
+      <a class="link-arrow" href="#komanda">Познакомиться с ведущими <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
 <style>
-  .reasons__head {
-    display: grid;
-    gap: var(--space-m);
-    margin-bottom: var(--space-xl);
+  .included { background:#e8efe4; padding-block:1.45rem; font-size:clamp(.92rem,1.18vw,1.07rem); }
+  .included .wrap { display:flex; gap:.7rem 2rem; justify-content:space-between; align-items:baseline; flex-wrap:wrap; }
+  .included strong { font-weight:600; }
+  .hanzi { font-size:.52em; color:var(--cinnabar); margin-left:.36em; vertical-align:middle; }
+  .days { display:grid; gap:2rem clamp(1rem,2vw,2rem); margin-top:clamp(1.6rem,3vw,3rem); }
+  .visit { text-decoration:none; display:block; }
+  .visit :global(img) { transition: transform .8s var(--ease); }
+  .visit:hover :global(img) { transform:scale(1.045); }
+  .visit:hover h3, .link-arrow:hover {color:var(--cinnabar-deep);}
+  .visit p:last-child { margin-top:.65rem; font-size:1rem; color:var(--mute); }
+  .when { display:flex; align-items:center; justify-content:space-between; color:var(--cinnabar-deep); font-weight:500; margin:1rem 0 .38rem; font-size:.94rem; }
+  .when span {font-size:1.25rem;line-height:1;}
+  .h4 {font-size:clamp(1.55rem,2vw,2rem); text-wrap:pretty;}
+  #praktiki {padding-top:0;}
+  .practice {border-top:1px solid var(--line);padding-top:var(--space-2xl); display:grid; align-items:center; gap:2rem;}
+  figure {position:relative; max-width:32rem; justify-self:center;}
+  figcaption {margin-top:.8rem; font-size:.82rem; color:var(--mute);}
+  .practice__text {grid-row:1;}
+  .practice__text .label {color:var(--cinnabar-deep); margin:0 0 1rem;}
+  .practice__text h2 {line-height:1.1; font-size:clamp(2.15rem,4.2vw,4.25rem);}
+  .practice__text p {margin-top:1rem;}
+  .practice__text .lead {max-width:42ch; font-size:clamp(1.12rem,1.48vw,1.4rem);}
+  .note {color:var(--mute);}
+  .practice__text .link-arrow {margin-top:1.7rem;}
+  @media(min-width:48rem) {
+    .days {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .practice {grid-template-columns: 4fr 5fr;gap:clamp(2rem,6vw,6rem);}
+    .practice__text { grid-row:auto; }
   }
-
-  .reasons__lead {
-    color: var(--on-paper-mute);
-  }
-
-  .reasons__layout {
-    display: grid;
-    gap: var(--space-l);
-  }
-
-  .reasons__stage {
-    display: none;
-  }
-
-  .reasons__list {
-    display: grid;
-    gap: var(--space-xl);
-    counter-reset: reason;
-  }
-
-  .reason {
-    display: grid;
-    grid-template-columns: 3.2rem minmax(0, 1fr);
-    gap: 0 var(--space-m);
-    align-items: start;
-  }
-
-  /* Номер — оттиск печати: белый знак на киновари с тонкой рамкой. */
-  .reason__numeral {
-    display: grid;
-    place-items: center;
-    width: 3.2rem;
-    height: 3.2rem;
-    background: var(--cinnabar);
-    color: #fff;
-    font-size: 1.5rem;
-    line-height: 1;
-    letter-spacing: 0;
-    box-shadow:
-      inset 0 0 0 3px var(--cinnabar),
-      inset 0 0 0 4px rgb(255 255 255 / 0.85);
-  }
-
-  .reason__title {
-    margin-bottom: 0.6rem;
-  }
-
-  .reason__text {
-    max-width: 52ch;
-    text-wrap: pretty;
-  }
-
-  .reason__media {
-    margin-top: var(--space-m);
-  }
-
-  /* Печать «免签» — сам визовый штамп вместо фотографии. */
-  .seal-big {
-    display: grid;
-    place-items: center;
-    width: min(100%, 22rem);
-    aspect-ratio: 1;
-    background: var(--cinnabar);
-    color: #fff;
-    border-radius: 3px;
-    box-shadow:
-      inset 0 0 0 10px var(--cinnabar),
-      inset 0 0 0 14px rgb(255 255 255 / 0.9);
-  }
-
-  .seal-big--small {
-    width: 9rem;
-    box-shadow:
-      inset 0 0 0 6px var(--cinnabar),
-      inset 0 0 0 8px rgb(255 255 255 / 0.9);
-  }
-
-  .seal-big__glyphs {
-    font-size: 7rem;
-    line-height: 1;
-    letter-spacing: 0;
-    writing-mode: vertical-rl;
-  }
-
-  .seal-big--small .seal-big__glyphs {
-    font-size: 2.9rem;
-  }
-
-  .reasons__seal-caption {
-    margin-top: 1rem;
-    font-size: var(--step--1);
-    color: var(--on-paper-mute);
-    text-align: center;
-  }
-
-  @media (min-width: 64rem) {
-    .reasons__head {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
-    }
-
-    .reasons__layout {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: var(--space-xl);
-    }
-
-    .reasons__stage {
-      display: block;
-    }
-
-    .reasons__frame {
-      position: sticky;
-      top: 6rem;
-      aspect-ratio: 4 / 5;
-      max-height: calc(100vh - 8rem);
-    }
-
-    .reasons__slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-
-    .reasons__slide.is-active {
-      opacity: 1;
-    }
-
-    .reasons__slide :global(.photo) {
-      height: 100%;
-    }
-
-    .reasons__slide--seal {
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      background: var(--paper-2);
-    }
-
-    .reason__media {
-      display: none;
-    }
-
-    .reasons__list {
-      gap: 0;
-    }
-
-    .reason {
-      min-height: 46vh;
-      align-content: center;
-      grid-template-columns: 5rem minmax(0, 1fr);
-      padding-block: var(--space-l);
-      border-top: 1px solid var(--line-on-paper);
-    }
-
-    .reason:first-child {
-      border-top: 0;
-    }
-
-    .reason__numeral {
-      width: 3.8rem;
-      height: 3.8rem;
-      font-size: 1.8rem;
-    }
+  @media(max-width:47.99rem) {
+    .practice__text { display:contents; }
+    .practice { gap:0; }
+    .practice__text h2 {grid-row:2}
+    .practice__text .label {grid-row:1}
+    figure {grid-row:3; margin-top:1.3rem; width:100%;}
+    .link-arrow {justify-self:start;}
+    .when {margin-top:.8rem}
   }
 </style>
-
-<script>
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('.reasons__slide'));
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reason]'));
-  if (slides.length && items.length && 'IntersectionObserver' in window) {
-    const activate = (i: number) =>
-      slides.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.slide) === i));
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.reason));
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    );
-    items.forEach((el) => io.observe(el));
-  }
-</script>

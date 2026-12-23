@@ -51,7 +51,7 @@ const charts = variants.map(build);
 const placeFor = (d: (typeof days)[number]) => d.altitudeLabel ?? d.place;
 ---
 
-<section class="manifesto section section--ink" aria-labelledby="manifesto-title">
+<section class="manifesto section section--ink section--jade" aria-labelledby="manifesto-title">
   <div class="wrap manifesto__grid">
     <div class="manifesto__text">
       <h2 class="h2 reveal" id="manifesto-title">{manifesto.title}</h2>
@@ -161,7 +161,7 @@ const placeFor = (d: (typeof days)[number]) => d.altitudeLabel ?? d.place;
 
   .manifesto__lead {
     margin-top: var(--space-m);
-    color: #ddd6ca;
+    color: var(--on-paper);
     max-width: 46ch;
   }
 
